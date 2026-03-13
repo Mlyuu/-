@@ -3,58 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Valentine's Day</title>
+    <title>มาให้กำลังใจอ่ะ</title>
     <style>
         body {
             background-color: #ffc8fd;
-            flex-direction: column;
-           font-family: 'Comic Sans MS', cursive;
+            font-family: 'Comic Sans MS', cursive;
             display: flex;
-             align-items: center;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
             height: 100vh;
             margin: 0;
+            overflow: hidden;
         }
 
         .container {
             text-align: center;
+            z-index: 10;
+            padding: 20px;
         }
 
         h1 {
             color: #ff6b6b;
             font-size: 2.5em;
             margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
         }
 
         .buttons {
-            margin: 20px 0;
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 200px; 
         }
 
         button {
-            padding: 10px 20px;
-            margin: 0 10px;
+            padding: 15px 30px;
             border: none;
-            border-radius: 20px;
+            border-radius: 50px;
             cursor: pointer;
-            transition: all 0.3s;
-            font-size: 1.2em;
-            position: relative;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.3em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            white-space: nowrap;
         }
 
         #yesBtn {
-            background-color: #0a76db;
+            background-color: #4facfe;
             color: white;
-            z-index: 2;
+            z-index: 999;
         }
 
         #noBtn {
             background-color: #ff6b6b;
             color: white;
-            z-index: 1;
         }
 
-        .gif {
-            margin: 20px 0;
+        .gif img {
+            border-radius: 20px;
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 10px;
         }
 
         .footer {
@@ -63,51 +75,64 @@
             color: #ff6b6b;
             font-size: 1.2em;
         }
+
+        .bounce {
+            animation: bounce 0.6s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>อยากได้กำลังใจมั้ย </h1>
+        <h1 id="mainTitle">อยากได้กำลังใจมั้ยอ้วม? </h1>
         <div class="gif">
-            <img src="media/VM1fcpu2bKs1e2Kdbj/200w.gif" alt="Cute gif">
+            <img id="mainGif" src="https://c.tenor.com/pW2_h3T4y5wAAAAM/%E0%B9%81%E0%B8%A1%E0%B8%A7-%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%99.gif" alt="Cute Cat">
         </div>
         <div class="buttons">
-            <button id="yesBtn">อยากได้</button>
+            <button id="yesBtn">อยากได้ </button>
             <button id="noBtn">ไม่!</button>
         </div>
     </div>
     <div class="footer">From <span id="from">pt</span> to <span id="to">nyx</span> </div>
 
     <script>
-        // Get URL parameters
         const urlParams = new URLSearchParams(window.location.search);
         const fromParam = urlParams.get('from');
         const toParam = urlParams.get('to');
 
-        // Update the text if parameters exist
         if (fromParam) document.getElementById('from').textContent = fromParam;
         if (toParam) document.getElementById('to').textContent = toParam;
 
         const yesBtn = document.getElementById('yesBtn');
         const noBtn = document.getElementById('noBtn');
         const container = document.querySelector('.container');
+        
         let yesBtnSize = 1;
         let noBtnSize = 1;
 
         noBtn.addEventListener('click', () => {
-            yesBtnSize *= 1.25;
+      
+            yesBtnSize *= 1.4; 
             yesBtn.style.transform = `scale(${yesBtnSize})`;
-            noBtnSize -= 0.1;
+            
+            noBtnSize *= 0.85;
             noBtn.style.transform = `scale(${noBtnSize})`;
+            
+            const phrases = ["แน่ใจหรอ ", "กดปุ่มฟ้าสิ ", "ไม่อยากได้จริงดิ", "ฮึบๆนะ", "ใจร้ายยย"];
+            noBtn.innerText = phrases[Math.floor(Math.random() * phrases.length)];
         });
 
         yesBtn.addEventListener('click', () => {
             container.innerHTML = `
-                <h1>สอบวันนี้สู้ๆนะอ้วมเค้าเป็นกำลังใจให้เธอนะ</h1>
+                <h1 class="bounce">สอบวันนี้สู้ๆนะอ้วม ✌️<br>เค้าเป็นกำลังใจให้เธอเสมอนะ </h1>
                 <div class="gif">
-                    <img src="https://media2.giphy.com/media/h20IwOYYJgCMbj4uaD/giphy.gif?cid=6c09b952nw00t0x7qvmj4220ti59g9te0k2r86xo5h0vir8b&ep=v1_internal_gif_by_id&rid=giphy.gif&ct=s" alt="Love gif">
+                    <img src="https://media2.giphy.com/media/h20IwOYYJgCMbj4uaD/giphy.gif" alt="Love gif">
                 </div>
             `;
+            document.body.style.backgroundColor = "#fff0f3";
         });
     </script>
 </body>
